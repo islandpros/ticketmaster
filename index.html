@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ticketmaster</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { font-family: 'Inter', sans-serif; background: #000; color: #fff; margin: 0; }
+    .tm-blue { @apply bg-[#0056B3] text-white; }
+    .tab-active { @apply border-b-2 border-white; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body class="pb-20">
+
+  <!-- Header -->
+  <header class="tm-blue py-3 px-4 flex justify-between items-center sticky top-0 z-50">
+    <span class="font-bold text-xl">ticketmaster</span>
+    <img src="https://flagcdn.com/gb.svg" alt="UK" class="w-6 h-6 rounded-full">
+  </header>
+
+  <!-- Location & Dates -->
+  <div class="px-4 py-2 flex justify-between text-sm">
+    <div class="flex items-center space-x-1">
+      <svg class="w-4 h-4" fill="white" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+      <span>London</span>
+      <svg class="w-4 h-4" fill="white" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+    </div>
+    <div class="flex items-center space-x-1">
+      <svg class="w-4 h-4" fill="white" viewBox="0 0 24 24"><path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10z"/></svg>
+      <span>All Dates</span>
+      <svg class="w-4 h-4" fill="white" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+    </div>
+  </div>
+
+  <!-- Search -->
+  <div class="px-4 py-3">
+    <div class="bg-gray-800 rounded-full flex items-center px-4">
+      <input type="text" placeholder="Search by Artist, Event or Venue" class="bg-transparent flex-1 py-3 text-white outline-none">
+      <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+    </div>
+  </div>
+
+  <!-- Categories -->
+  <div class="flex space-x-3 px-4 pb-4 overflow-x-auto">
+    <button class="tm-blue py-2 px-5 rounded-full text-sm whitespace-nowrap">Music</button>
+    <button class="tm-blue py-2 px-5 rounded-full text-sm whitespace-nowrap">Sport</button>
+    <button class="tm-blue py-2 px-5 rounded-full text-sm whitespace-nowrap">Arts, Theatre & Com</button>
+  </div>
+
+  <!-- Promoted -->
+  <div class="px-4">
+    <div class="relative">
+      <img src="https://via.placeholder.com/400x200/333/fff?text=TOBYMAC" class="w-full h-48 object-cover rounded-lg">
+      <div class="absolute bottom-4 left-4">
+        <h3 class="text-2xl font-bold">TOBYMAC</h3>
+        <button class="tm-blue py-2 px-6 rounded mt-2 text-sm">Find tickets</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom Nav -->
+  <div class="fixed bottom-0 w-full bg-black border-t border-gray-800 flex justify-around py-2 text-xs">
+    <button class="flex flex-col items-center text-gray-400">
+      <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+      Discover
+    </button>
+    <button class="flex flex-col items-center text-gray-400">
+      <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+      For you
+    </button>
+    <button onclick="show('myevents')" class="flex flex-col items-center text-blue-500">
+      <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M3 9h2V7H3v2zm0 4h2v-2H3v2zm0 4h2v-2H3v2zm4-10h12v2H7V7zm0 4h12v2H7v-2zm0 4h12v2H7v-2z"/></svg>
+      My Events
+    </button>
+    <button class="flex flex-col items-center text-gray-400">
+      <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm1-13h-2v6l5 3 1-1.7-4-2.4V7z"/></svg>
+      My Account
+    </button>
+  </div>
+
+  <!-- My Events Page -->
+  <div id="myevents" class="hidden min-h-screen">
+    <div class="p-4">
+      <div class="flex justify-between items-center mb-4">
+        <h2 class="text-xl font-bold">My Events</h2>
+        <span>GB</span>
+        <span class="text-sm">Help</span>
+      </div>
+      <div class="flex space-x-4 mb-6">
+        <button class="tm-blue py-2 px-4 rounded-full text-sm tab-active">UPCOMING (0)</button>
+        <button class="tm-blue py-2 px-4 rounded-full text-sm">PAST (0)</button>
+      </div>
+      <p class="text-center text-gray-400 mt-20">You have not purchased or received any tickets yet</p>
+    </div>
+  </div>
+
+  <!-- Create Event Page -->
+  <div id="create" class="hidden min-h-screen p-4">
+    <div class="flex justify-between items-center mb-6">
+      <button onclick="show('home')">
+        <svg class="w-6 h-6" fill="white" viewBox="0 0 24 24"><path d="M15 19l-7-7 7-7"/></svg>
+      </button>
+      <h2 class="text-xl font-bold">Create Events</h2>
+      <span class="text-sm">Help</span>
+    </div>
+
+    <form onsubmit="createEvent(event)" class="space-y-4">
+      <div class="grid grid-cols-3 gap-2">
+        <input placeholder="SEC" required class="p-3 rounded bg-gray-800 text-white">
+        <input placeholder="ROW" required class="p-3 rounded bg-gray-800 text-white">
+        <input placeholder="SEAT" required class="p-3 rounded bg-gray-800 text-white">
+      </div>
+      <input placeholder="How many tickets?" required class="w-full p-3 rounded bg-gray-800 text-white">
+      <input placeholder="Title" required class="w-full p-3 rounded bg-gray-800 text-white">
+      <input placeholder="Subtitle" class="w-full p-3 rounded bg-gray-800 text-white">
+      <input placeholder="Venue" required class="w-full p-3 rounded bg-gray-800 text-white">
+      <input placeholder="Image URL" class="w-full p-3 rounded bg-gray-800 text-white">
+      <input type="datetime-local" placeholder="Date & Time" required class="w-full p-3 rounded bg-gray-800 text-white">
+      <select required class="w-full p-3 rounded bg-gray-800 text-white">
+        <option>Type</option>
+        <option>Concert</option>
+        <option>Sport</option>
+        <option>Theatre</option>
+      </select>
+      <button type="submit" class="tm-blue w-full py-4 rounded font-bold">Create Event</button>
+    </form>
+  </div>
+
+  <script>
+    function show(page) {
+      document.querySelectorAll('#myevents, #create').forEach(el => el.classList.add('hidden'));
+      if (page !== 'home') document.getElementById(page).classList.remove('hidden');
+    }
+
+    function createEvent(e) {
+      e.preventDefault();
+      alert('TICKET CREATED! (PRANK — Show this to your friend and watch them freak out!)');
+      show('myevents');
+    }
+
+    // Open Create Event from "Find tickets"
+    document.querySelectorAll('button').forEach(btn => {
+      if (btn.textContent.includes('Find tickets')) {
+        btn.onclick = () => show('create');
+      }
+    });
+  </script>
+</body>
+</html>
